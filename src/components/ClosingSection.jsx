@@ -91,7 +91,7 @@ export function ClosingSection() {
           <div className="relative">
             <motion.div
               aria-hidden="true"
-              className="absolute -inset-10 rounded-full bg-gold-300/30 blur-2xl"
+              className="absolute -inset-16 rounded-full bg-gold-300/20 blur-3xl"
               animate={{ opacity: candleLit ? 1 : 0, scale: candleLit ? 1 : 0.6 }}
               transition={{ duration: 1, ease: EASE }}
             />
