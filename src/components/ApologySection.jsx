@@ -4,7 +4,6 @@ import { apology as copy } from '../content'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { Section, SectionHeading } from './ui/Section'
-import { HorizonGlow } from './ambient/CelestialBg'
 
 const EASE = [0.22, 1, 0.36, 1]
 
@@ -23,8 +22,7 @@ export function ApologySection() {
   }, [unlocked])
 
   return (
-    <Section id="apology" labelledBy="apology-title" tone="dim" className="relative overflow-hidden">
-      <HorizonGlow position="top" color="gold" />
+    <Section id="apology" labelledBy="apology-title" tone="dim">
       <div ref={revealRef} className="flex flex-col items-center">
         <SectionHeading
           id="apology-title"
@@ -48,8 +46,7 @@ export function ApologySection() {
               className="group mt-16 flex flex-col items-center gap-5"
             >
               <div className="relative">
-                <div className="absolute -inset-10 rounded-full bg-rose-500/10 blur-2xl transition-opacity duration-500 group-hover:bg-rose-500/20" />
-                <div className="relative flex h-20 w-20 items-center justify-center rounded-full border border-rose-500/30 bg-transparent transition-colors duration-500 group-hover:border-rose-400/50">
+                <div className="relative flex h-20 w-20 items-center justify-center rounded-full border border-rose-500/30 transition-colors duration-500 group-hover:border-rose-400/50">
                   <svg
                     viewBox="0 0 24 24"
                     className="h-8 w-8 text-rose-300 transition-transform duration-500 group-hover:scale-110"
