@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-maroon-300 text-ink-100 font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Dark moody ground: deep maroon washed with rose and gold light. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(
+        1100px 700px at 12% -5%,
+        rgba(107, 29, 53, 0.6),
+        transparent 60%
+      ),
+      radial-gradient(
+        900px 650px at 88% 8%,
+        rgba(90, 24, 46, 0.55),
+        transparent 62%
+      ),
+      radial-gradient(
+        1000px 800px at 50% 108%,
+        rgba(74, 21, 40, 0.7),
+        transparent 65%
+      ),
+      linear-gradient(180deg, #2d0a1a 0%, #3d0c1c 45%, #2d0a1a 100%);
+  }
+
+  /* A whisper of grain over everything. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    @apply bg-paper-grain;
+    mix-blend-mode: soft-light;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold-300/80 ring-offset-2 ring-offset-maroon-200;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply relative mx-auto w-full max-w-5xl px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply font-sans text-[0.68rem] uppercase tracking-[0.42em] text-ink-300;
+  }
+
+  .heading-serif {
+    @apply font-serif text-3xl leading-tight text-petal-50 sm:text-4xl md:text-5xl;
+  }
+
+  .prose-letter {
+    @apply font-serif text-[1.02rem] leading-[1.95] text-petal-100 sm:text-[1.12rem];
+  }
+
+  /* Soft gold hairline used to separate emotional beats. */
+  .rule-gold {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-gold-300/50 to-transparent;
+  }
+
+  .card-paper {
+    @apply relative rounded-2xl border border-rose-600/30 bg-wine-100 bg-paper-grain shadow-letter;
+  }
+}
+
+@layer utilities {
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* Respect the system preference — every motif below is decorative. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Ambient motion. Split across two nested elements per particle — the outer one
+ * rises, the inner one sways — so both stay on the compositor and cost almost
+ * nothing on a phone.
+ */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.08;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes petal-rise {
+  from {
+    transform: translate3d(0, 8vh, 0);
+  }
+  to {
+    transform: translate3d(0, -112vh, 0);
+  }
+}
+
+@keyframes petal-sway {
+  0%, 100% {
+    transform: translate3d(-14px, 0, 0) rotate(-16deg);
+  }
+  50% {
+    transform: translate3d(14px, 0, 0) rotate(18deg);
+  }
+}
+
+@keyframes lantern-glow {
+  0%, 100% {
+    opacity: 0.55;
+    filter: blur(0.4px);
+  }
+  50% {
+    opacity: 1;
+    filter: blur(0.9px);
+  }
+}
+
+@keyframes smoke-puff {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.5);
+  }
+  18% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 6px), -58px, 0) scale(2.1);
+  }
+}
