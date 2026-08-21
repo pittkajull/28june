@@ -9,7 +9,7 @@ export const person = {
   age: 19,
   birthday: 'June 28',
   signature: 'With everything I meant to say',
-  signedBy: 'You can call me anything you want',
+  signedBy: 'You can call me anytime you want',
 }
 
 export const hero = {
