@@ -61,6 +61,7 @@ function WishCard({ card, isOpen, onToggle, index }) {
             style={{
               backfaceVisibility: 'hidden',
               WebkitBackfaceVisibility: 'hidden',
+              transform: 'rotateY(0deg)',
               background:
                 'linear-gradient(145deg, rgba(90,24,46,0.6) 0%, rgba(58,14,32,0.8) 100%)',
               border: '1px solid rgba(184,64,96,0.15)',
